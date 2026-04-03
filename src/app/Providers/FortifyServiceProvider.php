@@ -40,7 +40,7 @@ class FortifyServiceProvider extends ServiceProvider
 
         Fortify::redirects('register', '/mypage/profile');
 
-        Fotify::redirects('login', '/?tab=mylist');
+        Fortify::redirects('login', '/?tab=mylist');
 
         RateLimiter::for('login', function (Request $request) {
             $email = (string) $request->email;
