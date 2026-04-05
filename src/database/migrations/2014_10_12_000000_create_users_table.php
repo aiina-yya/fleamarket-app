@@ -18,7 +18,7 @@ class CreateUsersTable extends Migration
             $table->string('name',20);
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password', 8);
+            $table->string('password');
             $table->string('post_code',8);
             $table->string('address');
             $table->string('building')->nullable();
