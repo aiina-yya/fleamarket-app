@@ -13,7 +13,7 @@ class AddressRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,7 +24,8 @@ class AddressRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'post_code' => 'required|max:8|regex:/^¥{3}-¥d{4}$/',
+            'address' => 'required',
         ];
     }
 }

@@ -13,7 +13,7 @@ class ExhibitionRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,7 +24,12 @@ class ExhibitionRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'name' => 'required',
+            'description' => 'required|max:255',
+            'image' => 'required|image|mimes:jpeg,png',
+            'category' => 'required',
+            'condition' => 'required',
+            'price' => 'required|integer|min:0',
         ];
     }
 }

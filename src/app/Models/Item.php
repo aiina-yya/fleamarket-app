@@ -13,9 +13,21 @@ class Item extends Model
         'id',
     ];
 
-    public function users()
+    const CONDITIONS = [
+        1 => '良好',
+        2 => '目立った傷なし',
+        3 => 'やや傷や汚れあり',
+        4 => '状態が悪い',
+    ];
+
+    public function getConditionLabelAttribute()
     {
-        return $this->belongsTo(user::class);
+        return self::CONDITIONS[$this->condition] ?? '';
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function categories()
