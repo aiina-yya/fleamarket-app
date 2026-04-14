@@ -24,7 +24,7 @@ class ProfileRequest extends FormRequest
     public function rules()
     {
         return [
-            'image' => 'mimes:jpeg,png',
+            'profile_image' => 'mimes:jpeg,png',
             'name' => 'required|max:20',
             'post_code' => 'required|max:8|regex:/^¥{3}-¥d{4}$/',
             'address' => 'required'

@@ -10,5 +10,56 @@ Use App\Models\Category;
 
 class ItemController extends Controller
 {
-    //
+    public function index()
+    {
+        $items = Item::all();
+
+        $favoriteItems = [];
+
+        if(auth()->check()) {
+            $favoriteItems = auth()->user()->favorites()->get();
+        }
+
+        return view ('items.top', compact('items', 'favoriteItems'));
+    }
+
+    public function show(Item $item)
+    {
+        $item->load([
+            'categories',
+            'comments.user',
+            'favoritedUsers',
+        ])->loadCount([
+            'favoritedUsers',
+            'Comments']);
+
+        return view('items.detail', compact('item'));
+    }
+
+    public function create()
+    {
+        $categories = Category::all();
+
+        return view('items.sell', compact('categories'));
+    }
+
+    public function store(ExhibitionRequest $request)
+    {
+        $path = $request->file('image')->store('images', 'public');
+
+        $item = Item::create([
+            'user_id' => auth()->id(),
+            'image' => $path,
+            'name' => $request->name,
+            'condition' => $request->condition,
+            'brand'=> $request->brand,
+            'description'=> $request->description,
+            'price'=> $request->price,
+        ]);
+
+        $item->categories()->sync($request->category_ids);
+
+        return redirect()->route('items.top');
+    }
 }
+

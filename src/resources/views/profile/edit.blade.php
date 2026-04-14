@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('css')
-<link rel="stylesheet" href="css/profile.css">
+<link rel="stylesheet" href="css/profile/edit.css">
 @endsection
 
 @section('search')
