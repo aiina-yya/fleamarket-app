@@ -8,22 +8,25 @@ use App\Models\Item;
 
 class AddressController extends Controller
 {
-    public function edit()
+    public function edit(Item $item)
     {
-        $item = Item::findOrFail($itemId);
+        if ($item->is_sold) {
+            abort(403);
+        }
 
-        return view('profile.edit', compact('item'));
-
+        return view('address.edit', compact('item'));
     }
 
-    public function update(AddressRequest $request, $itemId)
+    public function update(AddressRequest $request, Item $item)
     {
-        $item = Item::findOrFail($itemId);
+        if ($item->is_sold) {
+            abort(403);
+        }
 
-        $item->update([
-            'address' => $request->address,
+        session([
+            'purchase_address' => $request->address,
         ]);
 
-        return redirect()->route('purchase.create' ,$itemId);
+        return redirect()->route('purchase.create' ,$item->id);
     }
 }

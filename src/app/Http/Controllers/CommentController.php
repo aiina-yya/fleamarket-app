@@ -11,6 +11,12 @@ class CommentController extends Controller
 {
     public function store(CommentRequest $request, Item $item)
     {
+        Comment::create([
+            'user_id' => auth()->id(),
+            'item_id' => $item->id,
+            'content' => $request->content,
+        ]);
 
+        return redirect()->route('item.show',$item->id);
     }
 }

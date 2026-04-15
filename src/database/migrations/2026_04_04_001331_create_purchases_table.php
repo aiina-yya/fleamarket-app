@@ -17,9 +17,6 @@ class CreatePurchasesTable extends Migration
             $table->id();
             $table->foreignId('item_id')->constrained()->cascadeOnDelete();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->string('post_code');
-            $table->string('address');
-            $table->string('building')->nullable();
             $table->integer('price');
             $table->tinyInteger('payment_method');
             $table->timestamps();

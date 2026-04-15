@@ -27,8 +27,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/purchase/address/{item_id}', [AddressController::class,'edit'])->name('address.edit');
     Route::post('/purchase/address/{item_id}', [AddressController::class, 'update'])->name('address.update');
 
-    
+    Route::post('/item/{item_id}', [CommentController::class, 'store'])->name('comment.store');
 
+    Route::post('/items/{item_id}', [FavoriteController::class, 'store'])->name('favorite.store');
 
-
+    Route::get('/purchase/{item_id}', [PurchaseController::class, 'create'])->name('purchase.create');
+    Route::post('/purchase/{item_id}', [PurchaseController::class, ('store')])->name('purchase.store');
 });

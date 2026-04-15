@@ -14,13 +14,7 @@ class ItemController extends Controller
     {
         $items = Item::all();
 
-        $favoriteItems = [];
-
-        if(auth()->check()) {
-            $favoriteItems = auth()->user()->favorites()->get();
-        }
-
-        return view ('profile.show', compact('items', 'favoriteItems'));
+        return view ('items.index', compact('items'));
     }
 
     public function show(Item $item)
