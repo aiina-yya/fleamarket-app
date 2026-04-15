@@ -19,7 +19,7 @@ class ProfileController extends Controller
         } else {
             $items = $user->items()->latest()->get();
         }
-        return view('profile.mypage', compact('users', 'items', 'tab'));
+        return view('profile.show', compact('users', 'items', 'tab'));
     }
 
 
@@ -49,6 +49,6 @@ class ProfileController extends Controller
             'profile_image' => $path,
         ]);
 
-        return redirect()->route('profile.edit');
+        return redirect()->route('items.show');
     }
 }

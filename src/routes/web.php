@@ -24,6 +24,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/mypage/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/mypage/profile', [ProfileController::class, 'update'])->name('profile.update');
 
+    Route::get('/purchase/address/{item_id}', [AddressController::class,'edit'])->name('address.edit');
+    Route::post('/purchase/address/{item_id}', [AddressController::class, 'update'])->name('address.update');
+
+    
+
 
 
 });

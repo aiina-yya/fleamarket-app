@@ -20,7 +20,7 @@ class ItemController extends Controller
             $favoriteItems = auth()->user()->favorites()->get();
         }
 
-        return view ('items.top', compact('items', 'favoriteItems'));
+        return view ('profile.show', compact('items', 'favoriteItems'));
     }
 
     public function show(Item $item)
@@ -33,14 +33,14 @@ class ItemController extends Controller
             'favoritedUsers',
             'Comments']);
 
-        return view('items.detail', compact('item'));
+        return view('items.show', compact('item'));
     }
 
     public function create()
     {
         $categories = Category::all();
 
-        return view('items.sell', compact('categories'));
+        return view('items.create', compact('categories'));
     }
 
     public function store(ExhibitionRequest $request)
@@ -59,7 +59,7 @@ class ItemController extends Controller
 
         $item->categories()->sync($request->category_ids);
 
-        return redirect()->route('items.top');
+        return redirect()->route('profile.show');
     }
 }
 

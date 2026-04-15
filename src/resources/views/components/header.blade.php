@@ -1,5 +1,5 @@
 <header class="header">
-    <div clas="header__inner">
+    <div class="header__inner">
         <h1 class="header-heading">
             <img class="header-heading__img" src="{{ asset('storage/images/COACHTECHヘッダーロゴ.png') }}" alt="タイトル">
         </h1>

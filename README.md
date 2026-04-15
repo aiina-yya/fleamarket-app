@@ -38,6 +38,7 @@ DB_PASSWORD=laravel_pass
 ・MySQL8.0.26
 
 # ER図
+![alt text](index.drawio-1.png)
 
 # URL
 
