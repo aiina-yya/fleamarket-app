@@ -11,7 +11,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use App\Http\Requests\LoginRequest;
+use Illuminate\Support\Facades\Auth;
 use Laravel\Fortify\Fortify;
+use Illuminate\Validation\ValidationException;
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -48,14 +51,17 @@ class FortifyServiceProvider extends ServiceProvider
             return Limit::perMinute(10)->by($email . $request->ip());
         });
 
-        Fortify::authenticateUsing(function (Request $request) {
-            $user = User::where('email', $request->email)->first();
+        Fortify::authenticateUsing(function ($request) {
+            $loginRequest = app(LoginRequest::class);
 
-            if (
-                $user &&
-                Hash::check($request->password, $user->password)
-            ) {
-                return $user;
+            validator(
+                $request->all(),
+                $loginRequest->rules(),
+                $loginRequest->messages()
+            )->validate();
+
+            if(Auth::attempt($request->only('email', 'password'))) {
+                return Auth::user();
             }
 
             throw ValidationException::withMessages([

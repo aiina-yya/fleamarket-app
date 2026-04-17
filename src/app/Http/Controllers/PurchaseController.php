@@ -24,7 +24,9 @@ class PurchaseController extends Controller
             'item_id' => $item->id,
             'amount' => $item->price,
             'payment_method' => $request->payment_method,
+            'post_code' => session('purchase_post_code') ?? auth()->user()->post_code,
             'address' => session('purchase_address') ?? auth()->user()->address,
+            'building' => session('purchase_building') ?? auth()->user()->building,
         ]);
 
         return redirect ('items,index');

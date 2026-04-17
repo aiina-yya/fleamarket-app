@@ -21,10 +21,7 @@ class CreateItemsTable extends Migration
             $table->text('description');
             $table->integer('price')->unsigned();
             $table->string('image');
-            $table->tinyInteger('condition');
-            $table->string('post_code');
-            $table->string('address');
-            $table->string('building')->nullable();
+            $table->string('condition');
             $table->timestamps();
         });
     }

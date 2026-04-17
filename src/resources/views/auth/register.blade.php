@@ -8,13 +8,13 @@
 <div class="register-form">
     <h2 class="register-form__heading content__heading">会員登録</h2>
     <div class="register-form__inner">
-        <form class="register-form__form"  action="/register" method="post">
+        <form class="register-form__form"  action="/register" method="post" novalidate>
             @csrf
             <div class="register-form__group">
                 <label class="register-form__label"  for="user-name">ユーザー名</label>
-                <input class="register-form__input" type="text" name="name" id="user-name" value="{{ old('user-name') }}" >
+                <input class="register-form__input" type="text" name="name" id="user-name" value="{{ old('name') }}" >
                 <p class="register-form__error-message">
-                    @error('user-name')
+                    @error('name')
                     {{ $message }}
                     @enderror
                 </p>
@@ -42,9 +42,9 @@
 
             <div class="register-form__group">
                 <label class="register-form__label"  for="confirmation-password">確認用パスワード</label>
-                <input class="register-form__input"  type="password" name="confirmation-password" id="confirmation-password">
-                <p class="confirmation-password">
-                    @error('confirmation-password')
+                <input class="register-form__input"  type="password" name="password_confirmation" id="confirmation-password">
+                <p class="register-form__error-message">
+                    @error('password_confirmation')
                     {{ $message }}
                     @enderror
                 </p>

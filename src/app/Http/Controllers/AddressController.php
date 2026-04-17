@@ -24,7 +24,9 @@ class AddressController extends Controller
         }
 
         session([
+            'purchase_post_code' => $request->post_code,
             'purchase_address' => $request->address,
+            'purchase_building' => $request->building,
         ]);
 
         return redirect()->route('purchase.create' ,$item->id);

@@ -6,7 +6,7 @@
 
 @section('search')
 <form class="header-heading__search-form" action="/search" method="get">
-@scrf
+@csrf
     <input class="header-heading__search-input" type="text" name="keyword" placeholder="なにをお探しですか？">
 </form>
 @endsection
