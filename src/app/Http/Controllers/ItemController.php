@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Http\Requests\ExhibitionRequest;
 use App\Models\Item;
@@ -16,6 +17,17 @@ class ItemController extends Controller
 
         return view ('items.index', compact('items'));
     }
+
+    public function mylist()
+        {
+            if (!Auth::check()) {
+                $items = [];
+                return view('items.mylist', compact('items'));
+            }
+
+            $items = [];
+            return view('items.mylist', compact('items'));
+        }
 
     public function show(Item $item)
     {

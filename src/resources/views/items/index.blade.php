@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('css')
-<link rel="stylesheet" href="css/items/index.css">
+<link rel="stylesheet" href="{{ asset('css/items/index.css') }}">
 @endsection
 
 @section('search')
@@ -31,6 +31,19 @@
 @endsection
 
 @section('content')
-<div class="items-index">
-    
+<div class="items-tab">
+    <a class="items-tab__link active" href="/">おすすめ</a>
+    <a class="items-tab__link"  href="/mylist">マイリスト</a>
 </div>
+<div class="items-list">
+    @foreach ($items as $item)
+    <div class="item-card">
+        <a href="/item/{{ $item->id }}">
+            <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->name }}">
+            <p>{{ $item->name }}</p>
+        </a>
+    </div>
+    @endforeach
+</div>
+@endsection('content')
+

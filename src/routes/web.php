@@ -1,6 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ItemController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AddressController;
+use App\Http\Controllers\CommentController;
+use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\purchaseController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,6 +23,7 @@ Route::get('/', [ItemController::class,'index'])->name('items.index');
 Route::get('/item/{item}', [ItemController::class,'show'])->name('items,show');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/mylist', [ItemController::class,'mylist'])->name('items.mylist');
     Route::get('/sell', [ItemController::class, 'create'])->name('items.create');
     Route::post('/sell', [ItemController::class, 'store'])->name('items.store');
 
