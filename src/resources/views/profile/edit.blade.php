@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('css')
-<link rel="stylesheet" href="css/profile/edit.css">
+<link rel="stylesheet" href="{{ asset('css/profile/edit.css') }}">
 @endsection
 
 @section('search')
@@ -11,37 +11,17 @@
 </form>
 @endsection
 
-@section('nav')
-<nav class="header-heading__nav">
-    <ul class="header-heading__nav-list">
-        <li class="header-heading__nav-content">
-            <form action="/logout" method="post">
-            @csrf
-                <input type="submit" value="ログアウト">
-            </form>
-        </li>
-        <li class="header-heading__nav-content">
-            <a href="/mypage">マイページ</a>
-        </li>
-            <li class="header-heading__nav-content">
-                <a class="header-heading__nav-sell" href="/sell">出品</a>
-            </li>
-    </ul>
-</nav>
-@endsection
-
-@section
-<div class="profile-edit_form">
+@section('content')
+<div class="profile-edit__form">
     <h2 class="profile-edit__heading content__heading">プロフィール設定</h2>
 
     <div class="profile-edit__inner">
 
         <form action="/mypage/profile" enctype="multipart/form-data" method="post">
         @csrf
-
             <div class="profile-edit__icon">
             @if ($user->profile_image)
-                <img src="" class="profile-icon__img">
+                <img src="{{ asset('storage/' . $user->profile_image) }}" class="profile-icon__img">
             @else
                 <div class="profile-icon__default"></div>
             @endif
@@ -56,15 +36,14 @@
 
             <div class="profile-edit__group">
                 <label class="profile-edit__label" for="user-name">ユーザー名</label>
-                <!--ユーザーテーブルからユーザー名取り出す　会員登録時のユーザー名を引き継いで以下登録していく  -->
-                <input type="name" name="name" id="user-name">
+                <input class="profile-edit__input" type="text" name="name" id="user-name" value="{{ old('name', $user->name) }}">
             </div>
 
             <div class="profile-edit__group">
-                <label class="profile-edit__label" for="postal-code">郵便番号</label>
-                <input type="text" name="postal-code" id="postal-code" value="{{ old('postal-code') }}">
+                <label class="profile-edit__label" for="post_code">郵便番号</label>
+                <input class="profile-edit__input" type="text" name="post_code" id="post_code" value="{{ old('post_code') }}">
                 <p class="register-form__error-message">
-                    @error('postal-code')
+                    @error('post_code')
                     {{ $message }}
                     @enderror
                 </p>

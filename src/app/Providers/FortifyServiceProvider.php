@@ -15,6 +15,8 @@ use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Fortify\Fortify;
 use Illuminate\Validation\ValidationException;
+use Laravel\Fortify\Contracts\RegisterResponse as RegisterResponseContract;
+use App\Http\Responses\RegisterResponse;
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -23,7 +25,8 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(RegisterResponseContract::class, RegisterResponse::class);
+
     }
 
     /**
@@ -40,10 +43,6 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::loginView(function () {
             return view('auth.login');
         });
-
-        Fortify::redirects('register', '/mypage/profile');
-
-        Fortify::redirects('login', '/?tab=mylist');
 
         RateLimiter::for('login', function (Request $request) {
             $email = (string) $request->email;

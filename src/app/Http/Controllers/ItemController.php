@@ -11,11 +11,19 @@ Use App\Models\Category;
 
 class ItemController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $items = Item::all();
+        $tab = $request->query('tab', 'recommend');
 
-        return view ('items.index', compact('items'));
+        if ($tab === 'mylist' && auth()->check()) {
+            $items = auth()->user()->favorites()->get();
+        } else {
+            $items = Item::when(auth()->check(), function ($query) {
+                $query->where('user_id', '!=', auth()->id());
+            })->get();
+        }
+
+        return view ('items.index', compact('items', 'tab'));
     }
 
     public function mylist()
@@ -65,7 +73,7 @@ class ItemController extends Controller
 
         $item->categories()->sync($request->category_ids);
 
-        return redirect()->route('profile.show');
+        return redirect()->route('profile.mypage');
     }
 }
 

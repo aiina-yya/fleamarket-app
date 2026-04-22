@@ -8,7 +8,7 @@ use App\Http\Requests\ProfileRequest;
 
 class ProfileController extends Controller
 {
-    public function show()
+    public function show(Request $request)
     {
         $user = auth()->user();
 
@@ -19,7 +19,7 @@ class ProfileController extends Controller
         } else {
             $items = $user->items()->latest()->get();
         }
-        return view('profile.show', compact('users', 'items', 'tab'));
+        return view('profile.show', compact('user', 'items', 'tab'));
     }
 
 
@@ -34,21 +34,19 @@ class ProfileController extends Controller
     {
         $user = auth()->user();
 
-        if ($request->hasFile('profile_image')) {
-
-        $path = $request->file('profile_image')->store('profile_images', 'public');
-
-        $user->profile_image = $path;
-        }
-
-        $user->update([
+        $data = [
             'name' => $request->name,
-            'post_code' => $request->post_code,
+            'post_code'=> $request->post_code,
             'address' => $request->address,
             'building' => $request->building,
-            'profile_image' => $path,
-        ]);
+        ];
 
-        return redirect()->route('items.show');
+        if ($request->hasFile('profile_image')) {
+            $data['profile_image'] = $request->file('profile_image')->store('profile_images', 'public');
+        }
+
+        $user->update($data);
+
+        return redirect()->route('/?tab=mylist');
     }
 }

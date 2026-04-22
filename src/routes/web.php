@@ -20,7 +20,7 @@ use App\Http\Controllers\purchaseController;
 */
 
 Route::get('/', [ItemController::class,'index'])->name('items.index');
-Route::get('/item/{item}', [ItemController::class,'show'])->name('items,show');
+Route::get('/item/{item}', [ItemController::class,'show'])->name('items.show');
 
 Route::middleware('auth')->group(function () {
     Route::get('/mylist', [ItemController::class,'mylist'])->name('items.mylist');
