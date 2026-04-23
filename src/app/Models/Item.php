@@ -35,7 +35,7 @@ class Item extends Model
         return $this->belongsToMany(Category::class, 'category_item');
     }
 
-    public function favoritedUsers()
+    public function favorites()
     {
         return $this->belongsToMany(User::class, 'favorites');
     }

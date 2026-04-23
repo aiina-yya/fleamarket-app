@@ -12,7 +12,7 @@
 <div class="items-list">
     @foreach ($items as $item)
     <div class="item-card">
-        <a href="/item/{{ $item->id }}">
+        <a href="{{ route('items.show', $item->id) }}">
             <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->name }}">
             <p>{{ $item->name }}</p>
         </a>

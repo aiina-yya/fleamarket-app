@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Http\Requests\ExhibitionRequest;
 use App\Models\Item;
-Use App\Models\Category;
+use App\Models\Category;
 
 
 class ItemController extends Controller
@@ -41,11 +41,11 @@ class ItemController extends Controller
     {
         $item->load([
             'categories',
-            'comments.user',
-            'favoritedUsers',
+            'comments',
+            'favorites',
         ])->loadCount([
-            'favoritedUsers',
-            'Comments']);
+            'favorites',
+            'comments']);
 
         return view('items.show', compact('item'));
     }

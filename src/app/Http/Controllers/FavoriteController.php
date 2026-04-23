@@ -10,18 +10,7 @@ class FavoriteController extends Controller
 {
     public function toggle(Item $item)
     {
-        $favorite = Favorite::where('user_id', auth()->id())
-        ->where('item_id',$item->id)
-        ->first();
-
-        if($favorite) {
-            $favorite->delete();
-        } else {
-            Favorite::create([
-                'user_id' => auth()->id(),
-                'item_id' => $item->id,
-            ]);
-        }
+        $item->favorites()->toggle(auth()->id());
 
         return back();
     }

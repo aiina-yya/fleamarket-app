@@ -1,0 +1,103 @@
+@extends('layouts.app')
+
+@section('css')
+<link rel="stylesheet" href="{{ asset('css/items/show.css') }}">
+@endsection
+
+@section('content')
+<div class="item-show">
+    <div class="item-show__image">
+        <img src="{{ asset('storage/' .$item->image) }}" alt="{{ $item->name }}">
+    </div>
+
+    <div class="item-show__content">
+        <h2 class="item-show__name">{{ $item->name }}</h2>
+
+        @if($item->brand)
+        <p class="item-show__brand">{{ $item->brand }}</p>
+        @endif
+
+        <p class="item-show__price">
+            ¥{{ number_format($item->price) }}
+        <span>（税込）</span>
+        </p>
+
+        <div class="item-show__actions">
+            @auth
+            <form class="item-show__favorite-form"  action="{{ route('favorite.store', $item->id) }}" method="post">
+                @csrf
+                <button type="submit" class="item-show__favorite-btn">
+                    @if($item->favorites->contains('id', auth()->id()))
+                    <img class="item-show__favorite-icon" src="{{ asset('storage/images/ハートロゴ_ピンク.png') }}" alt="いいね済み" >
+                    @else
+                    <img class="item-show__favorite-icon" src="{{ asset('storage/images/ハートロゴ_デフォルト.png') }}" alt="未いいね">
+                    @endif
+                    <span>{{ $item->favorites_count }}</span>
+                </button>
+            </form>
+            @else
+            <a class="item-show__favorite-back" href="{{ route('login') }}">
+                <img class="item-show__favorite-icon" src="{{ asset('storage/images/ハートロゴ_デフォルト.png') }}" alt="いいね">
+                <span>{{ $item->favorites_count }}</span>
+            </a>
+            @endauth
+
+            <div class="item-show__comments-count">
+                <img class="item-show__comment-icon"  src="{{ asset('storage/images/ふきだしロゴ.png') }}" alt="コメント">
+                <span>{{ $item->comments_count }}</span>
+            </div>
+        </div>
+
+        <a class="item-show__purchase-link" href="/purchase/{item_id}">購入手続きへ</a>
+
+        <div class="item-show__section">
+            <h3>商品説明</h3>
+            <p class="item-show__description">{{ $item->description }}</p>
+        </div>
+
+        <div class="item-show__section">
+            <h3>商品の情報</h3>
+
+            <p>
+                <strong>カテゴリー </strong>
+                @foreach($item->categories as $category)
+                {{ $category->name }}@if(!$loop->last), @endif
+                @endforeach
+            </p>
+
+            <p>
+                <strong>商品の状態 </strong>
+                {{ $item->condition }}
+            </p>
+        </div>
+
+        <div class="item-show__section">
+            <h3>コメント ({{ $item->comments_count }})</h3>
+            @foreach($item->comments as $comment)
+            <div class="item-show_comments">
+                <img class="item-show__comment-image" src="{{ asset('storage/' . $comment->user->profile_image) }}" alt="{{ $comment->user->name }}">
+
+                <div class="item-show__comment-body">
+                    <p class="item-show__comment-user">{{ $comment->user->name }}</p>
+                    <p class="item-show__comment-content">{{ $comment->user->content }}</p>
+                </div>
+            </div>
+            @endforeach
+
+            <div class="item-show__section">
+                <h3>商品へのコメント</h3>
+
+                @auth
+                <form class="item-show__comment-form" action="" method='post'>
+                    @csrf
+                    <textarea class="item,-show__textarea" name="content"></textarea>
+                    <button class="item-show__comment-btn" type="submit">コメントを送信する</button>
+                </form>
+                @else
+                <a class="item-show__comment-back" href="{{ route('login') }}" ></a>
+                @endauth
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
