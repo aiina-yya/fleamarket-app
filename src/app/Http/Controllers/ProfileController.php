@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Item;
+use App\Models\Purchase;
 use App\Http\Requests\ProfileRequest;
 
 
@@ -12,12 +14,15 @@ class ProfileController extends Controller
     {
         $user = auth()->user();
 
-        $tab = $request->query('tab', 'mylist');
+        $tab = $request->query('tab', 'sell');
 
         if($tab === 'sell') {
             $items = $user->items()->get();
         } else {
-            $items = $user->items()->latest()->get();
+            $items = Purchase::where('user_id', $user->id)
+            ->with('item')
+            ->get()
+            ->pluck('item');
         }
         return view('profile.show', compact('user', 'items', 'tab'));
     }

@@ -61,7 +61,7 @@
             <p>
                 <strong>カテゴリー </strong>
                 @foreach($item->categories as $category)
-                {{ $category->name }}@if(!$loop->last), @endif
+                <span class="item-show__category-tag">{{ $category->name }}</span>
                 @endforeach
             </p>
 
@@ -72,7 +72,7 @@
         </div>
 
         <div class="item-show__section">
-            <h3>コメント ({{ $item->comments_count }})</h3>
+            <h3 class="item-show__section-comment">コメント ({{ $item->comments_count }})</h3>
             @foreach($item->comments as $comment)
             <div class="item-show_comments">
                 <img class="item-show__comment-image" src="{{ asset('storage/' . $comment->user->profile_image) }}" alt="{{ $comment->user->name }}">
@@ -87,15 +87,16 @@
             <div class="item-show__section">
                 <h3>商品へのコメント</h3>
 
-                @auth
-                <form class="item-show__comment-form" action="" method='post'>
+                @if(auth()->check())
+                <form class="item-show__comment-form" action="{{ route('comments.store', $item->id) }}" method="post">
                     @csrf
-                    <textarea class="item,-show__textarea" name="content"></textarea>
+                    <textarea class="item-show__textarea" name="content"></textarea>
                     <button class="item-show__comment-btn" type="submit">コメントを送信する</button>
                 </form>
                 @else
-                <a class="item-show__comment-back" href="{{ route('login') }}" ></a>
-                @endauth
+                <textarea class="item-show__textarea" name="content"></textarea>
+                <a class="item-show__comment-btn" href="{{ route('login') }}" >コメントを送信する</a>
+                @endif
             </div>
         </div>
     </div>

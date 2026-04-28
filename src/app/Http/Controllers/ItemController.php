@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use App\Http\Requests\CommentRequest;
 use App\Http\Requests\ExhibitionRequest;
 use App\Models\Item;
 use App\Models\Category;
@@ -66,7 +67,7 @@ class ItemController extends Controller
             'image' => $path,
             'name' => $request->name,
             'condition' => $request->condition,
-            'brand'=> $request->brand,
+            'brand'=> $request->brand ?: null,
             'description'=> $request->description,
             'price'=> $request->price,
         ]);
