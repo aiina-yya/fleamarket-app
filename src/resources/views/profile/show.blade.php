@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('css')
-<link rel="stylesheet" href="css/profile/show.css">
+<link rel="stylesheet" href="{{ asset('css/profile/show.css') }}">
 @endsection
 
 @section('search')
@@ -34,8 +34,12 @@
 <div class="profile-show">
 
     <div class="profile-show__profile">
-        <img class="profile-show__image" src="{{ asset('storage/' .$user->profile_image) }}" alt="{{ $user->name }}">
-
+        @if ($user->profile_image)
+        <img class="profile-show__image" src="{{ asset('storage/' . $user->profile_image) }}" alt="{{ $user->name }}">
+        @else
+        <div class="profile-show__image profile-show__image--default"></div>
+        @endif
+        
         <h2 class="profile-show__name">{{ $user->name }}</h2>
 
         <a class="profile-show__edit" href="{{ route('profile.edit') }}">プロフィールを編集</a>

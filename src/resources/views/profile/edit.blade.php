@@ -17,21 +17,21 @@
 
     <div class="profile-edit__inner">
 
-        <form action="/mypage/profile" enctype="multipart/form-data" method="post">
+        <form action="/mypage/profile" enctype="multipart/form-data" method="post" novalidate>
         @csrf
             <div class="profile-edit__icon">
             @if ($user->profile_image)
-                <img src="{{ asset('storage/' . $user->profile_image) }}" class="profile-icon__img">
+                <img class="profile-edit__image" src="{{ asset('storage/' . $user->profile_image) }}" >
             @else
-                <div class="profile-icon__default"></div>
+                <div class="profile-edit__image profile-edit__image--default"></div>
             @endif
-            </div>
 
-            <div class="profile-icon__select">
-                <input class="profile-icon__input" type="file" name="profile_image" id="profile_image" hidden>
-                <label class="profile-icon__label" for="profile_image">
+            <div class="profile-edit__icon-select">
+                <input class="profile-edit__icon-input" type="file" name="profile_image" id="profile_image" hidden>
+                <label class="profile-edit__icon-label" for="profile_image">
                 画像を選択する
                 </label>
+            </div>
             </div>
 
             <div class="profile-edit__group">
