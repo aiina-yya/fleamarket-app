@@ -1,0 +1,145 @@
+.items-create__form {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.items-create__heading {
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    margin: 30px;
+}
+
+.items-create__subheading {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.items-create__image-box {
+    border: 1px dashed #ccc;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.items-create__image-label {
+    border: 1px solid #ff4b4f;
+    color: #ff4b4f;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.items-create__image-input {
+    display: none;
+}
+
+.items-create__form .items-create__section-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #737171;
+    border-bottom: 2px solid #737171;
+    padding-bottom: 5px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.items-create__section-label {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.items-create__category-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 10px 0 30px;
+}
+
+.items-create__category-pill input {
+    display: none;
+}
+
+.items-create__category-pill span {
+    display: inline-block;
+    padding: 6px 18px;
+    border: 1px solid #ff4b4f;
+    border-radius: 999px;
+    background: #ffffff;
+    color:#ff4b4f;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.items-create__category-pill input:checked + span {
+    background: #ff4b4f;
+    color: #ffffff;
+}
+
+.items-create__input,
+.items-create__textarea,
+.items-create__select {
+    width: 100%;
+    border: 2px solid #ccc;
+    border-radius: 3px;
+    margin-bottom: 20px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.items-create__price-box {
+    display: flex;
+    align-items: center;
+    border: 2px solid #ccc;
+    padding: 0 10px;
+    margin-bottom: 20px;
+}
+
+.items-create__yen {
+    margin-right: 8px;
+}
+
+.items-create__price-box .items-create__input {
+    border: none;
+    margin-bottom: 0;
+}
+
+.items-create__submit-btn {
+    width: 100%;
+    background: #ff4b4f;
+    color: #ffffff;
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+    margin-top: 50px;
+}
+
+@media screen and (max-width: 768px) {
+    .items-create__form {
+        padding: 0 16px;
+    }
+
+    .items-create__heading {
+        font-size: 24px;
+    }
+
+    .items-create__section-title{
+        font-size: 24px;
+    }
+
+    .items-create__subheading {
+        font-size: 16px;
+    }
+
+    .items-create__submit-btn {
+        padding: 14px;
+        font-size: 16px;
+    }
+}
