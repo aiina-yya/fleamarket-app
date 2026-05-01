@@ -75,3 +75,34 @@
     color: #fff;
     padding: 5px 10px;
 }
+
+@media screen and (max-width: 768px) {
+    .profile-show {
+        padding: 20px;
+    }
+
+    .profile-show__profile {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .profile-show__edit {
+        margin-left: 0;
+    }
+
+    .profile-show__name {
+        font-size: 20px;
+    }
+
+    .profile-show__tab {
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .items-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}

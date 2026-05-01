@@ -26,7 +26,7 @@ class ProfileRequest extends FormRequest
         return [
             'profile_image' => 'nullable|mimes:jpeg,png',
             'name' => 'required|max:20',
-            'post_code' => 'required|max:8|regex:/^\{3}-\d{4}$/',
+            'post_code' => 'required|regex:/^\d{3}-?\d{4}$/',
             'address' => 'required'
         ];
     }

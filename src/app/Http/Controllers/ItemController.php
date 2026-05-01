@@ -16,7 +16,11 @@ class ItemController extends Controller
     {
         $tab = $request->query('tab', 'recommend');
 
-        if ($tab === 'mylist' && auth()->check()) {
+        if ($tab === 'mylist'){
+            if (!auth()->check()) {
+            return redirect()->route('login');
+            }
+
             $items = auth()->user()->favorites()->get();
         } else {
             $items = Item::when(auth()->check(), function ($query) {
@@ -26,17 +30,6 @@ class ItemController extends Controller
 
         return view ('items.index', compact('items', 'tab'));
     }
-
-    public function mylist()
-        {
-            if (!Auth::check()) {
-                $items = [];
-                return view('items.mylist', compact('items'));
-            }
-
-            $items = [];
-            return view('items.mylist', compact('items'));
-        }
 
     public function show(Item $item)
     {

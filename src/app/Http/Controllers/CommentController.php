@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Item;
 use App\Models\Comment;
-use App\Http\Requests\CommentRequests;
+use App\Http\Requests\CommentRequest;
 
 class CommentController extends Controller
 {
@@ -17,6 +17,6 @@ class CommentController extends Controller
             'content' => $request->content,
         ]);
 
-        return redirect()->route('item.show',$item->id);
+        return redirect()->route('items.show',$item->id);
     }
 }

@@ -6,7 +6,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\FavoriteController;
-use App\Http\Controllers\purchaseController;
+use App\Http\Controllers\PurchaseController;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,7 +23,6 @@ Route::get('/', [ItemController::class,'index'])->name('items.index');
 Route::get('/item/{item}', [ItemController::class,'show'])->name('items.show');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/mylist', [ItemController::class,'mylist'])->name('items.mylist');
     Route::get('/sell', [ItemController::class, 'create'])->name('items.create');
     Route::post('/sell', [ItemController::class, 'store'])->name('items.store');
 
@@ -34,10 +33,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/purchase/address/{item_id}', [AddressController::class,'edit'])->name('address.edit');
     Route::post('/purchase/address/{item_id}', [AddressController::class, 'update'])->name('address.update');
 
-    Route::post('/item/{item_id}', [CommentController::class, 'store'])->name('comments.store');
+    Route::post('/item/{item}/comments', [CommentController::class, 'store'])->name('comments.store');
 
     Route::post('/items/{item}/favorite', [FavoriteController::class, 'toggle'])->name('favorite.store');
 
     Route::get('/purchase/{item_id}', [PurchaseController::class, 'create'])->name('purchase.create');
-    Route::post('/purchase/{item_id}', [PurchaseController::class, ('store')])->name('purchase.store');
+    Route::post('/purchase/{item_id}', [PurchaseController::class, 'store'])->name('purchase.store');
 });

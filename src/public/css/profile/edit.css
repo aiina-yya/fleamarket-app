@@ -1,6 +1,7 @@
 .profile-edit__form {
     margin: 80px auto;
     max-width: 500px;
+    padding: 0 20px;
     text-align: center;
 }
 
@@ -82,4 +83,43 @@
     font-size: 16px;
     margin-top: 20px;
     cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+    .profile-edit__form {
+        margin: 50px auto;
+        padding: 0 16px;
+    }
+
+    .profile-edit__heading.content__heading {
+        font-size: 28px;
+        margin-bottom: 40px;
+    }
+
+    .profile-edit__icon {
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .profile-edit__image {
+        width: 80px;
+        height: 80px;
+    }
+
+    .profile-edit__icon-select {
+        margin-left: 0;
+        font-size: 14px;
+        padding: 8px 14px;
+    }
+
+    .profile-edit__input,
+    .profile-edit__btn {
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .profile-edit__label {
+        font-size: 14px;
+    }
 }

@@ -1,6 +1,7 @@
 .login-form {
     margin: 80px auto;
     max-width: 500px;
+    padding: 0 20px;
     text-align: center;
 }
 
@@ -37,7 +38,8 @@
 .login-form__input {
     margin-bottom: 20px;
     padding: 0 10px;
-    border: 1px solid #ccc;border-radius: 3px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
 }
 
 .register-form__error-message {
@@ -62,4 +64,30 @@
     margin-top: 20px;
     border: none;
     color: #0000ff;
+}
+
+@media screen and (max-width: 768px) {
+    .login-form {
+        margin: 50px auto;
+        padding: 0 16px;
+    }
+
+    .login-form__heading {
+        font-size: 28px;
+        margin-bottom: 40px;
+    }
+
+    .login-form__input,
+    .login-form__btn {
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .login-form__label {
+        font-size: 14px;
+    }
+
+    .login-form__link {
+        font-size: 14px;
+    }
 }
