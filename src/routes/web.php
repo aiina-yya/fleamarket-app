@@ -30,13 +30,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/mypage/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/mypage/profile', [ProfileController::class, 'update'])->name('profile.update');
 
-    Route::get('/purchase/address/{item_id}', [AddressController::class,'edit'])->name('address.edit');
-    Route::post('/purchase/address/{item_id}', [AddressController::class, 'update'])->name('address.update');
+    Route::get('/purchase/address/{item}', [AddressController::class,'edit'])->name('address.edit');
+    Route::post('/purchase/address/{item}', [AddressController::class, 'update'])->name('address.update');
 
     Route::post('/item/{item}/comments', [CommentController::class, 'store'])->name('comments.store');
 
     Route::post('/items/{item}/favorite', [FavoriteController::class, 'toggle'])->name('favorite.store');
 
-    Route::get('/purchase/{item_id}', [PurchaseController::class, 'create'])->name('purchase.create');
-    Route::post('/purchase/{item_id}', [PurchaseController::class, 'store'])->name('purchase.store');
+    Route::get('/purchase/{item}', [PurchaseController::class, 'create'])->name('purchase.create');
+    Route::post('/purchase/{item}', [PurchaseController::class, 'store'])->name('purchase.store');
+    Route::post('/purchase/{item}/checkout',[PurchaseController::class, 'checkout'])->name('purchase.checkout');
+    Route::get('/purchase/success', [PurchaseController::class, 'success'])->name('purchase.success');
+    Route::get('/purchase/cancel', [PurchaseController::class, 'cancel'])->name('purchase.cancel');
 });

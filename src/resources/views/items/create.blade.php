@@ -4,13 +4,6 @@
 <link rel="stylesheet" href="{{ asset('css/items/create.css') }}">
 @endsection
 
-@section('search')
-<form class="header-heading__search-form" action="/search" method="get">
-    @csrf
-    <input class="header-heading__search-input"  type="text" name="keyword" placeholder="なにをお探しですか？">
-</form>
-@endsection
-
 @section('content')
 <div class="items-create__form">
     <h2 class="items-create__heading content__heading">商品の出品</h2>

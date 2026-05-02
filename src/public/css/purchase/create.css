@@ -1,0 +1,23 @@
+.purchase-create {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.purchase-create__main {
+    width: 65%;
+}
+
+.purchase-create__item-image-wrapper {
+    display: flex;
+    gap: 20px;
+}
+
+.purchase-create__item-image {
+    width: 50%;
+}
+
+.purchase-create__summary {
+    width: 35%;
+}
+

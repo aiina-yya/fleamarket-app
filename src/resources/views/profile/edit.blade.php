@@ -4,13 +4,6 @@
 <link rel="stylesheet" href="{{ asset('css/profile/edit.css') }}">
 @endsection
 
-@section('search')
-<form class="header-heading__search-form" action="/search" method="get">
-@csrf
-    <input class="header-heading__search-input" type="text" name="keyword" placeholder="なにをお探しですか？">
-</form>
-@endsection
-
 @section('content')
 <div class="profile-edit__form">
     <h2 class="profile-edit__heading content__heading">プロフィール設定</h2>

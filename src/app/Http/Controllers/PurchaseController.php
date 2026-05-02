@@ -7,6 +7,8 @@ use App\Http\Requests\PurchaseRequest;
 use App\Models\Purchase;
 use App\Models\Item;
 use App\Models\User;
+use Stripe\Stripe;
+use Stripe\Checkout\Session as StripeSession;
 
 class PurchaseController extends Controller
 {
@@ -29,6 +31,22 @@ class PurchaseController extends Controller
             'building' => session('purchase_building') ?? auth()->user()->building,
         ]);
 
-        return redirect ('items,index');
+        return redirect ('items.index')
+        ->with('success', '購入が完了しました');
+    }
+
+    public function checkout(Request $request, Item $item)
+    {
+        session([
+            'purchase_item_id' => $item_id,
+            'purchase_payment_method' => $request->payment_method,
+            'purchase_post_code' => auth()->user()->post_code,
+            'purchase_address' => auth()->user()->address,
+            'purchase_building' => auth()->user()->building,
+        ]);
+
+        Stripe::setApiKey(config('services.stripe.secret'));
+
+        
     }
 }

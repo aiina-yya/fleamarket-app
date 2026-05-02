@@ -20,7 +20,6 @@ class ItemController extends Controller
             if (!auth()->check()) {
             return redirect()->route('login');
             }
-
             $items = auth()->user()->favorites()->get();
         } else {
             $items = Item::when(auth()->check(), function ($query) {
