@@ -47,6 +47,63 @@ class PurchaseController extends Controller
 
         Stripe::setApiKey(config('services.stripe.secret'));
 
-        
+        $session = \Stripe\Checkout\Session::create([
+            'payment_method_types' => ['card'],
+
+            'line_items' => [[
+                'price_data' => [
+                    'currency' => 'jpy',
+                    'product_data' => [
+                        'name' => $item->name,
+                    ],
+                    'unit_amount' => $item->price,
+                ],
+                'quantity' => 1,
+            ]],
+
+            'mode' => 'payment',
+
+            'success_url' => route('purchase.success'),
+            'success_url' => route('purchase.cancel'),
+        ]);
+
+        return redirect($session->url);
     }
+
+    public function success()
+    {
+        $item_id = session('purchase_item_id');
+        $payment_method = session('purchase_payment_method');
+        $post_code = session('purchase_post_code');
+        $address = session('purchase_address');
+        $building = session('purchase_building');
+
+        $item= Item::findOrFail($item_id);
+
+        Purchase::create([
+            'user_id' => auth()->id(),
+            'item_id' => $item->id,
+            'amount' => $item->price,
+            'payment_method' => $payment_method,
+            'post_code' => $post_code,
+            'address' => $address,
+            'building' => $building,
+        ]);
+
+        session()->forget([
+            'purchase_item_id',
+            'purchase_payment_method',
+            'purchase_post_code',
+            'purchase_address',
+            'purchase_building',
+        ]);
+
+            return redirect()->route('items.index')->with('success','購入が完了しました');
+    }
+
+    public function cancel()
+    {
+        return redirect()->route('items.index')->with('error','決済がキャンセルされました');
+    }
+
 }
