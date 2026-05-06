@@ -6,32 +6,36 @@
 
 @section('content')
 <div class="purchase-create">
-    <div class="purchase-cerate__main">
+    <div class="purchase-create__main">
         <div class="purchase-create__item-image-wrapper">
             <img class="purchase-create__item-image" src="{{ asset('storage/' .$item->image) }}" alt="{{ $item->name }}">
-        </div>
 
-        <div class="purchase-create__item-info">
+            <div class="purchase-create__item-info">
 
             <h2 class="purchase-create__item-name">{{ $item->name }}</h2>
 
             <p class="purchase-create__item-price">¥{{ number_format($item->price) }}</p>
+            </div>
         </div>
+
+        <hr class="purchase-create__divider">
 
         <div class="purchase-create__payment">
             <label class="purchase-create__payment-label">支払い方法
             </label>
-            <select class="purchase-create__payment-class" name="payment_method">
+            <select class="purchase-create__payment-select" name="payment_method">
                 <option value="">選択してください</option>
                 <option value="コンビニ払い">コンビニ払い</option>
                 <option value="カード払い">カード払い</option>
             </select>
         </div>
 
+        <hr class="purchase-create__divider">
+
         <div class="purchase-create__address">
             <div class="purchase-create__address-header">
 
-                <h3>配送先</h3>
+                <h3 class="purchase-create__address-heading">配送先</h3>
                 <a class="purchase-create__address-update" href="{{ route('address.edit', $item->id) }}">変更する</a>
             </div>
             <div class="purchase-create__address-body">

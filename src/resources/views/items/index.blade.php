@@ -12,12 +12,27 @@
 <div class="items-list">
     @foreach ($items as $item)
     <div class="item-card">
-        <a href="{{ route('items.show', $item->id) }}">
+        <div class="item-card_image-wrapper">
+
+        @if(!$item->is_sold)
+            <a href="{{ route('items.show', $item->id) }}">
+        @endif
             <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->name }}">
-            <p>{{ $item->name }}</p>
-        </a>
+
+        @if(!$item->is_sold)
+            </a>
+        @endif
+
+        @if($item->is_sold)
+        <span class="sold-label">SOLD</span>
+        @endif
+
+        </div>
+
+        <p>{{ $item->name }}</p>
+
     </div>
     @endforeach
 </div>
-@endsection('content')
+@endsection
 

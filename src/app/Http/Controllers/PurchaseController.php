@@ -80,6 +80,19 @@ class PurchaseController extends Controller
 
         $item= Item::findOrFail($item_id);
 
+    DB::transaction(function () use (
+        $item,
+        $payment_method,
+        $post_code,
+        $address,
+        $building,
+    ){
+        $freshItem = Item::lockForUpdate()->find($item->id);
+
+        if($freshItem->is_sold) {
+            throw new \Exception('売り切れ');
+        }
+
         Purchase::create([
             'user_id' => auth()->id(),
             'item_id' => $item->id,
@@ -89,6 +102,11 @@ class PurchaseController extends Controller
             'address' => $address,
             'building' => $building,
         ]);
+
+        $item->update([
+            'is_sold' => true,
+        ]);
+    });
 
         session()->forget([
             'purchase_item_id',

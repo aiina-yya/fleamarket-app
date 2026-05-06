@@ -30,6 +30,22 @@
     display: block;
 }
 
+.item-card__image-wrapper {
+    position:relative
+}
+
+.sold-label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+
+    background: #f00;
+    color: #fff;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
 .item-card img {
     width: 100%;
     aspect-ratio: 1 / 1;
