@@ -6,8 +6,14 @@
 
         @unless (Request::is('login') || Request::is('register'))
         <div class="header-heading__search">
-            <form class="header-heading__search-form" action="/search" method="get">
-                <input class="header-heading__search-input" type="text" name="keyword" placeholder="なにをお探しですか？">
+            <form class="header-heading__search-form" action="{{ route('items.index') }}" method="get">
+
+            @if (request('tab') === 'mylist')
+            <input type="hidden" name="tab" value="mylist">
+            @endif
+
+                <input class="header-heading__search-input" type="text" name="keyword" value="{{ request('keyword') }}"
+                placeholder="なにをお探しですか？">
             </form>
         </div>
 

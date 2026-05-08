@@ -15,16 +15,25 @@ class ItemController extends Controller
     public function index(Request $request)
     {
         $tab = $request->query('tab', 'recommend');
+        $keyword = $request->keyword;
 
         if ($tab === 'mylist'){
             if (!auth()->check()) {
             return redirect()->route('login');
             }
-            $items = auth()->user()->favorites()->get();
+            $items = auth()->user()->favorites()
+            ->when($keyword, function ($query, $keyword) {
+                $query->where('name', 'like', '%' .$keyword .'%');
+            })
+                ->get();
         } else {
             $items = Item::when(auth()->check(), function ($query) {
                 $query->where('user_id', '!=', auth()->id());
-            })->get();
+            })
+            ->when($keyword, function ($query, $keyword) {
+                $query->where('name','like', '%' .$keyword . '%');
+            })
+            ->get();
         }
 
         return view ('items.index', compact('items', 'tab'));

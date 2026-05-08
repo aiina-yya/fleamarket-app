@@ -65,7 +65,7 @@
         <form action="{{ route('purchase.store', $item->id) }}" method="post">
             @csrf
             <input type="hidden" name="payment_method" id="payment-method-hidden">
-            <button class="purchase-create__submit-btn">購入する</button>
+            <button class="purchase-create__submit-btn" type="submit">購入する</button>
         </form>
     </div>
 </div>

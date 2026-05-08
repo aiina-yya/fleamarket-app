@@ -1,5 +1,6 @@
 .purchase-create {
     width: 1100px;
+    width: 100%;
     margin: 40px auto;
     padding: 0 20px;
 
@@ -9,7 +10,7 @@
 }
 
 .purchase-create__main {
-    width: 70%;
+    width: 60%;
 }
 
 .purchase-create__item-image-wrapper {
@@ -34,6 +35,11 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+}
+
+.purchase-create__item-name {
+    font-weight: bold;
+    font-size: 24px;
 }
 
 .purchase-create__payment {
@@ -78,11 +84,12 @@
 }
 
 .purchase-create__summary {
-    width: 30%;
-    margin-top: 20px;
+    width: 40%;
+    margin: 20px 30px;
 }
 
 .purchase-create__summary-box {
+    width: 60%;
     border: 1px solid #ccc;
     padding: 16px;
     margin-bottom: 20px;
@@ -100,7 +107,7 @@
 }
 
 .purchase-create__submit-btn {
-    width: 100%;
+    width: 70%;
     padding: 14px;
     background-color: #ff6b4a;
     color: #fff;
@@ -110,3 +117,66 @@
     cursor: pointer;;
 }
 
+@media screen and (max-width: 768px) {
+
+    .purchase-create {
+        width: 100%;
+        padding: 0 16px;
+        margin: 20px auto;
+
+        flex-direction: column;
+        gap: 24px;
+        box-sizing: border-box;
+    }
+
+    .purchase-create__main,
+    .purchase-create__summary {
+        width: 100%;
+    }
+
+    .purchase-create__summary {
+        margin-top: 0;
+    }
+
+    .purchase-create__item-image-wrapper {
+        align-items: flex-start;
+    }
+
+    .purchase-create__item-image {
+        width: 120px;
+        height: 120px;
+    }
+
+    .purchase-create__item-name {
+        font-size: 20px;
+    }
+
+    .purchase-create__item-price {
+        font-size: 18px;
+    }
+
+    .purchase-create__payment-label,
+    .purchase-create__address-heading {
+        margin: 10px 0 20px;
+    }
+
+    .purchase-create__payment-select {
+        width: 100%;
+        margin: 0 0 20px;
+        box-sizing: border-box;
+    }
+
+    .purchase-create__address-body {
+        margin: 0 0 20px;
+    }
+
+    .purchase-create__summary-row {
+        font-size: 13px;
+        padding: 14px;
+    }
+
+    .purchase-create__submit-btn {
+        padding: 16px;
+        font-size: 16px;
+    }
+}

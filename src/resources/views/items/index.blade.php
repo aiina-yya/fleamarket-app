@@ -6,13 +6,13 @@
 
 @section('content')
 <div class="items-tab">
-    <a class="items-tab__link {{ $tab === 'recommend' ? 'active' : '' }}" href="/">おすすめ</a>
-    <a class="items-tab__link {{ $tab === 'mylist' ? 'active' : '' }}" href="/?tab=mylist">マイリスト</a>
+    <a class="items-tab__link {{ $tab === 'recommend' ? 'active' : '' }}" href="{{ route('items.index') }}">おすすめ</a>
+    <a class="items-tab__link {{ $tab === 'mylist' ? 'active' : '' }}" href="{{ route('items.index', ['tab' => 'mylist']) }}">マイリスト</a>
 </div>
 <div class="items-list">
     @foreach ($items as $item)
     <div class="item-card">
-        <div class="item-card_image-wrapper">
+        <div class="item-card__image-wrapper">
 
         @if(!$item->is_sold)
             <a href="{{ route('items.show', $item->id) }}">

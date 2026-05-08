@@ -52,6 +52,6 @@ class ProfileController extends Controller
 
         $user->update($data);
 
-        return redirect()->route('/?tab=mylist');
+        return redirect()->route('profile.show', ['tab' => 'buy']);
     }
 }
