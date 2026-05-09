@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use App\Http\Requests\PurchaseRequest;
 use App\Models\Purchase;
 use App\Models\Item;
@@ -38,7 +39,7 @@ class PurchaseController extends Controller
     public function checkout(Request $request, Item $item)
     {
         session([
-            'purchase_item_id' => $item_id,
+            'purchase_item_id' => $item->id,
             'purchase_payment_method' => $request->payment_method,
             'purchase_post_code' => auth()->user()->post_code,
             'purchase_address' => auth()->user()->address,
@@ -64,7 +65,7 @@ class PurchaseController extends Controller
             'mode' => 'payment',
 
             'success_url' => route('purchase.success'),
-            'success_url' => route('purchase.cancel'),
+            'cancel_url' => route('purchase.cancel'),
         ]);
 
         return redirect($session->url);
@@ -103,7 +104,7 @@ class PurchaseController extends Controller
             'building' => $building,
         ]);
 
-        $item->update([
+        $freshItem->update([
             'is_sold' => true,
         ]);
     });
@@ -116,12 +117,12 @@ class PurchaseController extends Controller
             'purchase_building',
         ]);
 
-            return redirect()->route('items.index')->with('success','購入が完了しました');
+            return redirect()->route('items.index');
     }
 
     public function cancel()
     {
-        return redirect()->route('items.index')->with('error','決済がキャンセルされました');
-    }
+        return redirect()->route('items.index');
 
+    }
 }

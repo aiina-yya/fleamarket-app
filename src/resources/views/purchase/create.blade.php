@@ -5,6 +5,8 @@
 @endsection
 
 @section('content')
+<form action="{{ route('purchase.checkout', $item->id) }}" method="post">
+            @csrf
 <div class="purchase-create">
     <div class="purchase-create__main">
         <div class="purchase-create__item-image-wrapper">
@@ -44,7 +46,7 @@
                 <p class="purchase-create__address-address">{{ auth()->user()->address }}</p>
 
                 @if(auth()->user()->building)
-                    <p class="purchase-create__address-building">{{ auth()->user()->building() }}</p>
+                    <p class="purchase-create__address-building">{{ auth()->user()->building }}</p>
                 @endif
             </div>
         </div>
@@ -62,9 +64,6 @@
             </div>
         </div>
 
-        <form action="{{ route('purchase.store', $item->id) }}" method="post">
-            @csrf
-            <input type="hidden" name="payment_method" id="payment-method-hidden">
             <button class="purchase-create__submit-btn" type="submit">購入する</button>
         </form>
     </div>
