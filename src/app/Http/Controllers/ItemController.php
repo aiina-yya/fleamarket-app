@@ -75,7 +75,7 @@ class ItemController extends Controller
 
         $item->categories()->sync($request->category_ids);
 
-        return redirect()->route('profile.mypage');
+        return redirect()->route('profile.show');
     }
 }
 

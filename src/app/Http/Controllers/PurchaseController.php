@@ -25,15 +25,14 @@ class PurchaseController extends Controller
         Purchase::create([
             'user_id' => auth()->id(),
             'item_id' => $item->id,
-            'amount' => $item->price,
+            'price' => $item->price,
             'payment_method' => $request->payment_method,
             'post_code' => session('purchase_post_code') ?? auth()->user()->post_code,
             'address' => session('purchase_address') ?? auth()->user()->address,
             'building' => session('purchase_building') ?? auth()->user()->building,
         ]);
 
-        return redirect ('items.index')
-        ->with('success', '購入が完了しました');
+        return redirect ('items.index');
     }
 
     public function checkout(Request $request, Item $item)
@@ -97,7 +96,7 @@ class PurchaseController extends Controller
         Purchase::create([
             'user_id' => auth()->id(),
             'item_id' => $item->id,
-            'amount' => $item->price,
+            'price' => $item->price,
             'payment_method' => $payment_method,
             'post_code' => $post_code,
             'address' => $address,

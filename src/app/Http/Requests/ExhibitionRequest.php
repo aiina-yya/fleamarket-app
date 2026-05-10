@@ -27,7 +27,8 @@ class ExhibitionRequest extends FormRequest
             'name' => 'required',
             'description' => 'required|max:255',
             'image' => 'required|image|mimes:jpeg,png',
-            'category' => 'required',
+            'categories' => 'required|array',
+            'categories.*' => 'string',
             'condition' => 'required',
             'price' => 'required|integer|min:0',
         ];

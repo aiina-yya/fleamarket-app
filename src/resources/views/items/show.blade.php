@@ -48,11 +48,7 @@
             </div>
         </div>
 
-        @if(!$item->is_sold)
         <a class="item-show__purchase-link" href="{{ route('purchase.create', $item->id) }}">購入手続きへ</a>
-        @else
-        <p class="item-show_is-sold">売切れました</p>
-        @endif
 
         <div class="item-show__section">
             <h3>商品説明</h3>

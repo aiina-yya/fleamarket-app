@@ -7,13 +7,22 @@
 @section('content')
 <div class="items-create__form">
     <h2 class="items-create__heading content__heading">商品の出品</h2>
+    
+    @if ($errors->any())
+    <div>
+        <ul>
+            @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+    @endif
 
-    <div class="items-create__inner">
-
-
-        <form action="/" enctype="multipart/form-data" method="post" novalidate>
+    <form action="{{ route('items.store') }}" enctype="multipart/form-data" method="post" novalidate>
         @csrf
 
+
+        <div class="items-create__inner">
             <h3 class="items-create__subheading">商品画像</h3>
 
             <div class="items-create__image-box">
@@ -62,7 +71,7 @@
             </div>
 
             <button class="items-create__submit-btn" type="submit">出品する</button>
-        </form>
-    </div>
+        </div>
+    </form>
 </div>
 @endsection

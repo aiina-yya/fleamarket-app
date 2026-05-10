@@ -27,8 +27,8 @@
             </label>
             <select class="purchase-create__payment-select" name="payment_method">
                 <option value="">選択してください</option>
-                <option value="コンビニ払い">コンビニ払い</option>
-                <option value="カード払い">カード払い</option>
+                <option value="1">コンビニ払い</option>
+                <option value="2">カード払い</option>
             </select>
         </div>
 
@@ -41,12 +41,12 @@
                 <a class="purchase-create__address-update" href="{{ route('address.edit', $item->id) }}">変更する</a>
             </div>
             <div class="purchase-create__address-body">
-                <p class="purchase-create__address-post_code">〒{{ auth()->user()->post_code }}</p>
+                <p class="purchase-create__address-post_code">〒{{ session('purchase_post_code', auth()->user()->post_code) }}</p>
 
-                <p class="purchase-create__address-address">{{ auth()->user()->address }}</p>
+                <p class="purchase-create__address-address">{{ session('purchase-address',auth()->user()->address) }}</p>
 
                 @if(auth()->user()->building)
-                    <p class="purchase-create__address-building">{{ auth()->user()->building }}</p>
+                    <p class="purchase-create__address-building">{{ session('purchase_building', auth()->user()->building) }}</p>
                 @endif
             </div>
         </div>

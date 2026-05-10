@@ -37,9 +37,10 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/items/{item}/favorite', [FavoriteController::class, 'toggle'])->name('favorite.store');
 
-    Route::get('/purchase/{item}', [PurchaseController::class, 'create'])->name('purchase.create');
-    Route::post('/purchase/{item}', [PurchaseController::class, 'store'])->name('purchase.store');
     Route::post('/purchase/{item}/checkout',[PurchaseController::class, 'checkout'])->name('purchase.checkout');
     Route::get('/purchase/success', [PurchaseController::class, 'success'])->name('purchase.success');
     Route::get('/purchase/cancel', [PurchaseController::class, 'cancel'])->name('purchase.cancel');
+    Route::post('/purchase/{item}', [PurchaseController::class, 'store'])->name('purchase.store');
+    Route::get('/purchase/{item}', [PurchaseController::class, 'create'])->name('purchase.create');
+
 });

@@ -24,7 +24,7 @@ class AddressRequest extends FormRequest
     public function rules()
     {
         return [
-            'post_code' => 'required|max:8|regex:/^¥{3}-¥d{4}$/',
+            'post_code' => 'required|regex:/^\d{3}-?\d{4}$/',
             'address' => 'required',
         ];
     }

@@ -24,7 +24,7 @@ class PurchaseRequest extends FormRequest
     public function rules()
     {
         return [
-            'payment_method' => 'required|in:card,convenience',
+            'payment_method' => 'required|in:1,2',
             'post_code'=>'required',
             'address' => 'required|string|max:255',
         ];
