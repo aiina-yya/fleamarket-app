@@ -43,9 +43,9 @@
             <div class="purchase-create__address-body">
                 <p class="purchase-create__address-post_code">〒{{ session('purchase_post_code', auth()->user()->post_code) }}</p>
 
-                <p class="purchase-create__address-address">{{ session('purchase-address',auth()->user()->address) }}</p>
+                <p class="purchase-create__address-address">{{ session('purchase_address',auth()->user()->address) }}</p>
 
-                @if(auth()->user()->building)
+                @if(session('purchase_building', auth()->user()->building))
                     <p class="purchase-create__address-building">{{ session('purchase_building', auth()->user()->building) }}</p>
                 @endif
             </div>
