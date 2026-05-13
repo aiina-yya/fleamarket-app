@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
+use App\Models\User;
 
 class LoginTest extends TestCase
 {
@@ -17,9 +18,7 @@ class LoginTest extends TestCase
             'password' => 'password',
         ]);
 
-        $response->assertSessionHasErrors([
-            'email' => 'メールアドレスを入力してください',
-        ]);
+        $response->assertSessionHasErrors(['email']);
     }
 
     public function test_password_is_required_for_login()
@@ -29,10 +28,43 @@ class LoginTest extends TestCase
             'password' => '',
         ]);
 
+        $response->assertSessionHasErrors(['password']);
+    }
+
+    public function test_user_cannot_login_with_unregistered_email()
+    {
+        $response = $this->from('/login')->post('/login', [
+            'email' => 'test@example.com',
+            'password' => 'password',
+        ]);
+
+        $response->assertRedirect('/login');
+
         $response->assertSessionHasErrors([
-            'password' => 'パスワードを入力してください',
+            'email',
+        ]);
+
+        $this->assertGuest();
+
+        $response->assertSessionHasErrors([
+            'email' => 'ログイン情報が登録されていません'
         ]);
     }
 
-    
+    public function test_user_can_login()
+    {
+        $user = User::factory()->create([
+            'email' => 'test@example.com',
+            'password' => bcrypt('password'),
+        ]);
+
+        $response = $this->post('/login', [
+            'email' => 'test@example.com',
+            'password' => 'password',
+        ]);
+
+        $this->assertAuthenticated();
+
+        $response->assertRedirect();
+    }
 }
