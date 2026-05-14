@@ -73,7 +73,7 @@ class ItemController extends Controller
             'price'=> $request->price,
         ]);
 
-        $item->categories()->sync($request->category_ids);
+        $item->categories()->sync($request->categories);
 
         return redirect()->route('profile.show');
     }

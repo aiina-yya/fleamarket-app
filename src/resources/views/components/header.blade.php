@@ -1,10 +1,12 @@
 <header class="header">
     <div class="header__inner">
-        <h1 class="header-heading">
-            <img class="header-heading__img" src="{{ asset('storage/images/COACHTECHヘッダーロゴ.png') }}" alt="タイトル">
-        </h1>
+        <a href="{{ route('items.index') }}">
+            <h1 class="header-heading">
+                <img class="header-heading__img" src="{{ asset('storage/images/COACHTECHヘッダーロゴ.png') }}" alt="タイトル">
+            </h1>
+        </a>
 
-        @unless (Request::is('login') || Request::is('register'))
+        @unless (Request::is('login') || Request::is('register') || Request::is('email/verify') || Request::is('email/verify/*'))
         <div class="header-heading__search">
             <form class="header-heading__search-form" action="{{ route('items.index') }}" method="get">
 

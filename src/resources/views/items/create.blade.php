@@ -7,7 +7,7 @@
 @section('content')
 <div class="items-create__form">
     <h2 class="items-create__heading content__heading">商品の出品</h2>
-    
+
     @if ($errors->any())
     <div>
         <ul>
@@ -36,10 +36,10 @@
 
             <label class="items-create__section-label">カテゴリー</label>
             <div class="items-create__category-buttons">
-                @foreach(['ファッション','家電','インテリア','レディース','メンズ','コスメ','本','ゲーム','スポーツ','キッチン','ハンドメイド','アクセサリー','おもちゃ','ベビー・キッズ'] as $category)
+                @foreach($categories as $category)
                     <label class="items-create__category-pill">
-                        <input type="checkbox" name="categories[]" value="{{ $category }}" >
-                        <span>{{ $category }}</span>
+                        <input type="checkbox" name="categories[]" value="{{ $category->id }}" >
+                        <span>{{ $category->name }}</span>
                     </label>
                 @endforeach
             </div>
