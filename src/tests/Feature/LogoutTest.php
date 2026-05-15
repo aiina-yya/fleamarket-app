@@ -1,6 +1,7 @@
 <?php
 
 namespace Tests\Feature;
+use App\Models\User;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
@@ -8,11 +9,17 @@ use Tests\TestCase;
 
 class LogoutTest extends TestCase
 {
+    use RefreshDatabase;
 
-    public function test_example()
+    public function test_user_can_logout()
     {
-        $response = $this->get('/');
+        $user = User::factory()->create();
 
-        $response->assertStatus(200);
+        $response = $this->actingAs($user)
+        ->post('/logout');
+
+        $response->assertRedirect('/');
+
+        $this->assertGuest();
     }
 }
