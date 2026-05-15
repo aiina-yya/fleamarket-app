@@ -18,22 +18,28 @@ class ItemController extends Controller
         $keyword = $request->keyword;
 
         if ($tab === 'mylist'){
-            if (!auth()->check()) {
-            return redirect()->route('login');
-            }
-            $items = auth()->user()->favorites()
-            ->when($keyword, function ($query, $keyword) {
-                $query->where('name', 'like', '%' .$keyword .'%');
-            })
-                ->get();
+
+            if (!auth()->check()){
+            $items = collect();
+
         } else {
-            $items = Item::when(auth()->check(), function ($query) {
-                $query->where('user_id', '!=', auth()->id());
-            })
+
+            $items = auth()->user()->favorites()
             ->when($keyword, function ($query, $keyword) {
                 $query->where('name','like', '%' .$keyword . '%');
             })
             ->get();
+        }
+
+        } else {
+
+        $items = Item::when(auth()->check(), function ($query) {
+            $query->where('user_id', '!=', auth()->id());
+        })
+        ->when($keyword, function ($qyery, $keyword) {
+            $query->where('name', 'like', '%' .$keyword . '%');
+        })
+        ->get();
         }
 
         return view ('items.index', compact('items', 'tab'));
