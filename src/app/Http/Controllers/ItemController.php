@@ -36,7 +36,7 @@ class ItemController extends Controller
         $items = Item::when(auth()->check(), function ($query) {
             $query->where('user_id', '!=', auth()->id());
         })
-        ->when($keyword, function ($qyery, $keyword) {
+        ->when($keyword, function ($query, $keyword) {
             $query->where('name', 'like', '%' .$keyword . '%');
         })
         ->get();
