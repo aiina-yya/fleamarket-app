@@ -21,7 +21,6 @@
     <form action="{{ route('items.store') }}" enctype="multipart/form-data" method="post" novalidate>
         @csrf
 
-
         <div class="items-create__inner">
             <h3 class="items-create__subheading">商品画像</h3>
 
