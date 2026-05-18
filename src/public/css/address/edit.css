@@ -1,0 +1,81 @@
+.address-edit {
+    margin: 80px auto;
+    max-width: 500px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.address-edit__heading {
+    margin-bottom: 60px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 36px;
+}
+
+.address-edit__inner {
+    width: 100%;
+}
+
+.address-edit__group {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 30px 0;
+}
+
+.address-edit__label {
+    font-weight: bold;
+    margin-bottom: 10px;
+    align-self: flex-start;
+}
+
+.address-edit__input,
+.address-edit__btn {
+    height: 40px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.address-edit__input {
+    margin-bottom: 20px;
+    padding: 0 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+
+.register-form__error-message {
+    color: #ff4d4f;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.address-edit__btn {
+    background-color: #ff4d4f;
+    color: #ffff;
+    border: none;
+    border-radius: 3px;
+    font-size: 16px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+    .address-edit {
+        margin: 50px auto;
+        padding: 0 16px;
+    }
+
+    .address-edit__heading {
+        font-size: 28px;
+        margin-bottom: 40px;
+    }
+
+    .address-edit__input,
+    .address-edit__btn {
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .address-edit__label{
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,125 @@
+.profile-edit__form {
+    margin: 80px auto;
+    max-width: 500px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.profile-edit__heading.content__heading {
+    margin-bottom: 60px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 36px;
+}
+
+.profile-edit__inner {
+    width: 100%;
+}
+
+.profile-edit__icon {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.profile-edit__image {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-edit__image--default {
+    background-color: #b9b9b9;
+}
+
+.profile-edit__icon-select {
+    margin-left: 20px;
+    border: 1px solid #ff4b4f;
+    color: #ff4b4f;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.profile-edit__group {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 30px 0;
+}
+
+.profile-edit__label {
+    font-weight: bold;
+    margin-bottom: 10px;
+    align-self: flex-start;
+}
+
+.profile-edit__input,
+.profile-edit__btn {
+    height: 40px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.profile-edit__input {
+    margin-bottom: 20px;
+    padding: 0 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+
+.register-form__error-message {
+    color: #ff4d4f;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.profile-edit__btn {
+    background-color: #ff4d4f;
+    color: #ffff;
+    border: none;
+    border-radius: 3px;
+    font-size: 16px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+    .profile-edit__form {
+        margin: 50px auto;
+        padding: 0 16px;
+    }
+
+    .profile-edit__heading.content__heading {
+        font-size: 28px;
+        margin-bottom: 40px;
+    }
+
+    .profile-edit__icon {
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .profile-edit__image {
+        width: 80px;
+        height: 80px;
+    }
+
+    .profile-edit__icon-select {
+        margin-left: 0;
+        font-size: 14px;
+        padding: 8px 14px;
+    }
+
+    .profile-edit__input,
+    .profile-edit__btn {
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .profile-edit__label {
+        font-size: 14px;
+    }
+}
