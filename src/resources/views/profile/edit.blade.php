@@ -34,7 +34,7 @@
 
             <div class="profile-edit__group">
                 <label class="profile-edit__label" for="post_code">郵便番号</label>
-                <input class="profile-edit__input" type="text" name="post_code" id="post_code" value="{{ old('post_code') }}">
+                <input class="profile-edit__input" type="text" name="post_code" id="post_code" value="{{ old('post_code', $user->post_code) }}">
                 <p class="register-form__error-message">
                     @error('post_code')
                     {{ $message }}
@@ -44,7 +44,7 @@
 
             <div class="profile-edit__group">
                 <label class="profile-edit__label"  for="address">住所</label>
-                <input class="profile-edit__input"  type="text" name="address" id="address" value="{{ old('address') }}">
+                <input class="profile-edit__input"  type="text" name="address" id="address" value="{{ old('address', $user->address) }}">
                 <p class="register-form__error-message">
                     @error('address')
                     {{ $message }}
@@ -54,7 +54,7 @@
 
             <div class="profile-edit__group">
                 <label class="profile-edit__label" for="building">建物名</label>
-                <input class="profile-edit__input"  type="text" name="building" id="building" value="{{ old('building') }}">
+                <input class="profile-edit__input"  type="text" name="building" id="building" value="{{ old('building', $user->building) }}">
             </div>
 
             <input class="profile-edit__btn" type="submit" value="更新する">

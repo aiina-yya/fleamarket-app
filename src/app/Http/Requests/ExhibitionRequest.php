@@ -26,7 +26,7 @@ class ExhibitionRequest extends FormRequest
         return [
             'name' => 'required',
             'description' => 'required|max:255',
-            'image' => 'required|image|mimes:jpeg,png',
+            'image' => 'nullable|image|mimes:jpeg,png',
             'categories' => 'required|array',
             'categories.*' => 'string',
             'condition' => 'required',

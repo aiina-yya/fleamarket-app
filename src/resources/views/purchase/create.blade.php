@@ -59,8 +59,11 @@
                 <span>¥{{ number_format($item->price) }}</span>
             </div>
             <div class="purchase-create__summary-row">
-                <span>支払い方法</span>
-                <span>カード払い</span>
+                <span>
+                    @if($payment_method ==1)カード払い
+                    @elseif($payment_method == 2)コンビニ払い
+                    @endif
+                </span>
             </div>
         </div>
 

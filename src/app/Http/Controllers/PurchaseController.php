@@ -13,11 +13,17 @@ use Stripe\Checkout\Session as StripeSession;
 
 class PurchaseController extends Controller
 {
-    public function create(Item $item)
+    public function create(Request $request, Item $item)
     {
         $user = auth()->user();
 
-        return view('purchase.create', compact('item', 'user'));
+        $payment_method = $request->payment_method ?? 2;
+
+        return view('purchase.create', compact(
+            'item',
+            'user',
+            'payment_method'
+        ));
     }
 
     public function store(PurchaseRequest $request, Item $item)
@@ -32,7 +38,7 @@ class PurchaseController extends Controller
             'building' => session('purchase_building') ?? auth()->user()->building,
         ]);
 
-        return redirect ('items.index');
+        return redirect()->route ('items.index');
     }
 
     public function checkout(Request $request, Item $item)
